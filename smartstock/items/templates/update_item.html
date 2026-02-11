@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Item</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'create_style.css' %}">
+</head>
+
+<body>
+    <div class="container1">
+        <h1><i class="fas fa-plus-circle"></i>Update Item</h1>
+        <form action="{% url 'update_item' item.i_id %}" method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="i_name">Item name</label>
+                <input type="text" name="i_name" id="i_name" value="{{ item.i_name }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="i_category">Category</label>
+                <input type="text" name="i_category" id="i_category" value="{{ item.i_category }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="i_price">Price</label>
+                <input type="number" name="i_price" id="i_price" value="{{ item.i_price }}" step="0.01" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="i_quantity">Quantity</label>
+                <input type="number" name="i_quantity" id="i_quantity" value="{{ item.i_quantity }}" required>
+            </div>
+            
+            <button type="submit" id="new">
+                <i class="fas fa-plus"></i> Submit
+            </button>
+            
+            <a href="{% url 'home' %}" class="back-link">
+                <i class="fas fa-arrow-left"></i> Back to Inventory
+            </a>
+        </form>
+    </div>
+</body>
+</html>

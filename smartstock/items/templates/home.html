@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management System</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-boxes"></i> Inventory Management</h1>
+            <div class="stats-card">
+                <i class="fas fa-cube"></i>
+                <div class="stats-info">
+                    <h3>{{ items|length }}</h3>
+                    <p>Total Items</p>
+                    <h3>{{ total_value|floatformat:2 }}</h3>
+                    <p>Total Value</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions-bar">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search items...">
+            </div>
+            <a href="{% url 'create_item' %}">
+                <button id="new3">
+                    <i class="fas fa-plus-circle"></i> Add New Item
+                </button>
+            </a>
+        </div>
+
+        <div class="table-container">
+            <table id="customers">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Item Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th id="mid">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for x in items %}
+                    <tr>
+                        <td>{{x.i_id}}</td>
+                        <td>{{x.i_name}}</td>
+                        <td>
+                            <span class="category-tag">{{x.i_category}}</span>
+                        </td>
+                        <td>Php {{x.i_price}}</td>
+                        <td>{{x.i_quantity}}</td>
+                        <td>
+                            <div class="action-buttons">
+                                <a href="update/{{x.i_id}}">
+                                    <button id="edit">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                </a>
+                                <form action="{% url 'delete_item' x.i_id %}" method="POST" class="delete-form">
+                                    {% csrf_token %}
+                                    <button type="submit" onclick="return confirm('Are you sure you want to delete {{x.i_name}}?');">
+                                        <i class="fas fa-trash-alt"></i> Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6">
+                            <div class="empty-state">
+                                <i class="fas fa-box-open"></i>
+                                <h3>No Inventory Items Found</h3>
+                                <p>Get started by adding your first item to the inventory.</p>
+                                <a href="{% url 'create_item' %}">
+                                    <button id="new3" style="margin-top: 15px;">
+                                        <i class="fas fa-plus-circle"></i> Add First Item
+                                    </button>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            <p>Inventory Management System &copy; {% now "Y" %} | Total Items: {{ items|length }}
+                Total Value: Php {{ total_value|floatformat:2 }}
+            </p>
+            
+        </div>
+    </div>
+
+    <script>
+        // Simple search functionality
+        document.querySelector('.search-box input').addEventListener('keyup', function() {
+            const searchTerm = this.value.toLowerCase();
+            const rows = document.querySelectorAll('#customers tbody tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+        });
+
+        // Add category tag styling
+        document.addEventListener('DOMContentLoaded', function() {
+            const categories = document.querySelectorAll('.category-tag');
+            const colors = {
+                'Electronics': '#3498db',
+                'Clothing': '#9b59b6',
+                'Food': '#e74c3c',
+                'Books': '#1abc9c',
+                'Furniture': '#f39c12',
+                'Other': '#95a5a6'
+            };
+            
+            categories.forEach(tag => {
+                const category = tag.textContent.trim();
+                const color = colors[category] || '#7f8c8d';
+                tag.style.backgroundColor = color + '20'; // 20 for opacity
+                tag.style.color = color;
+                tag.style.padding = '4px 10px';
+                tag.style.borderRadius = '12px';
+                tag.style.fontSize = '12px';
+                tag.style.fontWeight = '500';
+            });
+        });
+    </script>
+</body>
+</html>
